@@ -139,6 +139,12 @@ cd backend && npm start        # runs the API with node index.js
 
 The database starts empty. Add products through the admin panel at `/addproduct`, then browse them on the storefront.
 
+## Known limitations
+
+- Product images are saved to the backend's local disk (`backend/upload/images/`). On hosts with ephemeral disks, such as Render's free tier, new uploads are lost on restart or redeploy. Only the images committed to the repo persist.
+- The admin panel has no login; anyone with its URL can add or remove products.
+- User passwords are stored and compared in plain text.
+
 ## Screenshots
 
 > Placeholders: add the images to `docs/screenshots/` using the file names below.
