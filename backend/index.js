@@ -1,4 +1,7 @@
-const port = 4000;
+require("dotenv").config(); //loads backend/.env locally; on Render the variables come from the dashboard
+
+const port = process.env.PORT || 4000;
+const JWT_SECRET = process.env.JWT_SECRET;
 
 //Importing our dependencies here
 const express = require("express");
@@ -10,14 +13,19 @@ const path = require("path"); //Used for acessing our backend directory in our e
 const cors = require("cors");
 const { log } = require("console");
 
+if (!process.env.MONGODB_URI || !JWT_SECRET) {
+  console.error("MONGODB_URI and JWT_SECRET must be set (see backend/.env.example)");
+  process.exit(1);
+}
+
+app.set("trust proxy", 1); //Render sits behind a proxy; needed so req.protocol is https in production
 app.use(express.json()); //whatever request we will get from response that will be automatically passed through json
-app.use(cors()); //using it so that our react project can connect to express app on 4000 port
+// CORS_ORIGINS is a comma-separated list of frontend URLs; unset means allow any origin (local dev)
+app.use(cors({ origin: process.env.CORS_ORIGINS ? process.env.CORS_ORIGINS.split(",") : true }));
 
 //inicializing our database but before we have to create the mongoDB Atlas database
 //Database connection with mongoDB
-mongoose.connect(
-  "mongodb+srv://greatstackdev:ecommercepassword@cluster0.fvqjj1l.mongodb.net/e-commerce"
-);
+mongoose.connect(process.env.MONGODB_URI);
 
 //API Creation
 
@@ -44,7 +52,7 @@ app.use("/images", express.static("upload/images"));
 app.post("/upload", upload.single("product"), (req, res) => {
   res.json({
     success: 1,
-    image_url: `http://localhost:${port}/images/${req.file.filename}`,
+    image_url: `${req.protocol}://${req.get("host")}/images/${req.file.filename}`,
   });
 });
 
@@ -181,7 +189,7 @@ app.post("/signup", async (req, res) => {
     },
   };
 
-  const token = jwt.sign(data, "secret_ecom");
+  const token = jwt.sign(data, JWT_SECRET);
   res.json({ success: true, token });
 });
 
@@ -196,7 +204,7 @@ app.post("/login", async (req, res) => {
           id: user.id,
         },
       };
-      const token = jwt.sign(data, "secret_ecom");
+      const token = jwt.sign(data, JWT_SECRET);
       res.json({ success: true, token });
     } else {
       res.json({ success: false, errors: "Wrong Password" });
@@ -229,7 +237,7 @@ const fetchUser = async (req, res, next) => {
     res.status(401).send({ errors: "Please authenticate using valid token" });
   } else {
     try {
-      const data = jwt.verify(token, "secret_ecom");
+      const data = jwt.verify(token, JWT_SECRET);
       req.user = data.user;
       next();
     } catch (error) {

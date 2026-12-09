@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import React from 'react';
 import './CSS/LoginSignup.css';
 import { useState } from 'react';
@@ -16,7 +17,7 @@ const LoginSignup = () => {
     const login = async () => {
         let responsedata;
 
-        await fetch('http://localhost:4000/login',{
+        await fetch(`${API_URL}/login`,{
             method: 'POST',
             headers: {
                 Accept: 'application/json',
@@ -36,7 +37,7 @@ const LoginSignup = () => {
     const signup = async () => {
         let responsedata;
 
-        await fetch('http://localhost:4000/signup',{
+        await fetch(`${API_URL}/signup`,{
             method: 'POST',
             headers: {
                 Accept: 'application/json',

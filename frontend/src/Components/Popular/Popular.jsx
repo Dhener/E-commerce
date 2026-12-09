@@ -1,3 +1,4 @@
+import { API_URL } from '../../config';
 import React, { useEffect, useState } from 'react';
 import './Popular.css';
 //import data_product from '../Assets/data';
@@ -6,7 +7,7 @@ const Popular = () => {
     const [data_product, setData_Product] = useState([]);
 
     useEffect(()=>{
-        fetch('http://localhost:4000/popularinwomen')
+        fetch(`${API_URL}/popularinwomen`)
         .then((response)=> response.json())
         .then((data)=> setData_Product(data))
     },[])
