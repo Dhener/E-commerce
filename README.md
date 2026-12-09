@@ -147,17 +147,21 @@ The database starts empty. Add products through the admin panel at `/addproduct`
 
 ## Screenshots
 
-> Placeholders: add the images to `docs/screenshots/` using the file names below.
-
-| Screen | File |
+| Storefront home | Category page (Women) |
 | --- | --- |
-| Storefront home | `docs/screenshots/storefront-home.png` |
-| Category page (Women) | `docs/screenshots/storefront-category.png` |
-| Product detail | `docs/screenshots/product-detail.png` |
-| Cart | `docs/screenshots/cart.png` |
-| Login / sign up | `docs/screenshots/login.png` |
-| Admin: add product | `docs/screenshots/admin-add-product.png` |
-| Admin: product list | `docs/screenshots/admin-product-list.png` |
+| ![Storefront home](docs/screenshots/storefront-home.png) | ![Category page](docs/screenshots/storefront-category.png) |
+
+| Product detail | Cart |
+| --- | --- |
+| ![Product detail](docs/screenshots/product-detail.png) | ![Cart](docs/screenshots/cart.png) |
+
+| Login / sign up | Admin: add product |
+| --- | --- |
+| ![Login](docs/screenshots/login.png) | ![Admin add product](docs/screenshots/admin-add-product.png) |
+
+| Admin: product list |
+| --- |
+| ![Admin product list](docs/screenshots/admin-product-list.png) |
 
 ## Live demo
 
