@@ -161,8 +161,6 @@ The database starts empty. Add products through the admin panel at `/addproduct`
 
 ## Live demo
 
-- Storefront: `https://YOUR-STOREFRONT-URL`
-- Admin panel: `https://YOUR-ADMIN-URL`
-- API: `https://YOUR-API-URL`
-
-_Placeholder: the links will be added after deployment._
+- Storefront: https://e-commerce-one-tan-jthkv1w6h6.vercel.app/
+- Admin panel: https://e-commerce-s3ta.vercel.app/ (no login, see Known limitations)
+- API: https://e-commerce-api-5yz6.onrender.com (free tier: the first request after inactivity can take 30–60 seconds)
